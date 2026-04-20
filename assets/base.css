@@ -248,9 +248,85 @@ img {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
+}
+
+.kw-nav__logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: hsl(var(--foreground));
+}
+
+.kw-nav__logo-text {
   font-size: 1.25rem;
   letter-spacing: 0.3em;
   font-weight: 300;
+}
+
+.kw-nav__logo-img {
+  display: block;
+  max-height: 2.25rem;
+  width: auto;
+  max-width: min(12rem, 42vw);
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  .kw-nav__logo-img {
+    max-height: 2.5rem;
+    max-width: 14rem;
+  }
+}
+
+/* Logo alignment: left (middle/center is default above) */
+.kw-nav--logo-left .kw-nav__logo {
+  position: static;
+  left: auto;
+  transform: none;
+}
+
+.kw-nav--logo-left .kw-nav__inner {
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+@media (max-width: 1023px) {
+  .kw-nav--logo-left .kw-nav__toggle {
+    order: 0;
+  }
+
+  .kw-nav--logo-left .kw-nav__logo {
+    order: 1;
+  }
+
+  .kw-nav--logo-left .kw-nav__icons {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .kw-nav--logo-left .kw-nav__links {
+    order: 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kw-nav--logo-left .kw-nav__inner {
+    gap: 2rem;
+  }
+
+  .kw-nav--logo-left .kw-nav__logo {
+    order: 0;
+  }
+
+  .kw-nav--logo-left .kw-nav__links {
+    order: 1;
+  }
+
+  .kw-nav--logo-left .kw-nav__icons {
+    order: 2;
+    margin-left: auto;
+  }
 }
 
 .kw-nav__icons {

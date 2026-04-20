@@ -1,5 +1,6 @@
+{%- assign logo_text_display = section.settings.logo_text | default: settings.logo_text | default: 'KHUSHBOO WALAY' -%}
 <header class="kw-header" data-section-id="{{ section.id }}">
-  <nav class="kw-nav" aria-label="{{ 'sections.header.menu' | t }}">
+  <nav class="kw-nav{% if section.settings.logo_alignment == 'left' %} kw-nav--logo-left{% endif %}" aria-label="{{ 'sections.header.menu' | t }}">
     <div class="kw-nav__inner">
       <button
         type="button"
@@ -28,8 +29,16 @@
       </div>
 
       <div class="kw-nav__logo">
-        <a href="{{ routes.root_url }}" style="color:hsl(var(--foreground));">
-          {{ section.settings.logo_text | default: settings.logo_text | default: 'KHUSHBOO WALAY' }}
+        <a href="{{ routes.root_url }}" class="kw-nav__logo-link">
+          {% if section.settings.logo_image != blank %}
+            {{
+              section.settings.logo_image
+              | image_url: width: 480
+              | image_tag: class: 'kw-nav__logo-img', alt: logo_text_display, loading: 'eager'
+            }}
+          {% else %}
+            <span class="kw-nav__logo-text">{{ logo_text_display }}</span>
+          {% endif %}
         </a>
       </div>
 
@@ -94,7 +103,24 @@
       "type": "text",
       "id": "logo_text",
       "label": "Logo text",
-      "default": "KHUSHBOO WALAY"
+      "default": "KHUSHBOO WALAY",
+      "info": "Used when no logo image is set, and as the image alt text for accessibility."
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo image",
+      "info": "Optional. Replaces logo text in the header when added."
+    },
+    {
+      "type": "select",
+      "id": "logo_alignment",
+      "label": "Logo alignment",
+      "options": [
+        { "value": "center", "label": "Middle" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "center"
     },
     {
       "type": "link_list",
