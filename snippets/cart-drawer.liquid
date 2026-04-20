@@ -1,0 +1,33 @@
+<div id="CartDrawer" class="cart-drawer" aria-hidden="true">
+  <div class="cart-drawer__overlay" data-cart-drawer-close></div>
+  <div class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:1.5rem;border-bottom:1px solid hsl(var(--border));">
+      <h2 id="cart-drawer-title" class="text-lg font-light" style="font-size:1.125rem;font-weight:300;margin:0;">
+        {{ 'sections.cart.title' | t }}
+        (<span data-cart-count>{{ cart.item_count }}</span>)
+      </h2>
+      <button type="button" class="kw-icon-btn" data-cart-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+        {% render 'icon-close' %}
+      </button>
+    </div>
+    <div class="cart-drawer__body" style="flex:1;display:flex;flex-direction:column;min-height:0;">
+      <div id="CartDrawerLines" class="cart-drawer__lines" style="flex:1;overflow-y:auto;padding:1.5rem;">
+        {%- comment -%} Populated by cart-drawer.js on open; SSR empty state {%- endcomment -%}
+        {% if cart.item_count == 0 %}
+          <div class="cart-drawer__empty" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;">
+            <p style="color:hsl(var(--muted-foreground));font-size:0.875rem;">{{ 'sections.cart.empty' | t }}</p>
+          </div>
+        {% endif %}
+      </div>
+      <div class="cart-drawer__footer" style="border-top:1px solid hsl(var(--border));padding:1.5rem;display:none;" data-cart-footer>
+        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+          <span style="font-size:0.875rem;font-weight:300;">{{ 'sections.cart.subtotal' | t }}</span>
+          <span data-cart-subtotal style="font-size:0.875rem;"></span>
+        </div>
+        <p style="font-size:0.75rem;color:hsl(var(--muted-foreground));margin:0 0 1rem;">{{ 'sections.cart.taxes_notice' | t }}</p>
+        <a href="{{ routes.cart_url }}" class="kw-btn-primary" style="width:100%;text-align:center;display:block;text-decoration:none;margin-bottom:0.5rem;">{{ 'sections.cart.view_cart' | t }}</a>
+        <button type="button" class="kw-btn-primary" style="width:100%;" data-cart-checkout>{{ 'sections.cart.checkout' | t }}</button>
+      </div>
+    </div>
+  </div>
+</div>

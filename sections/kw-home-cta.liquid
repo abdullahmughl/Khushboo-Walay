@@ -1,0 +1,28 @@
+<section class="kw-px" style="width:100%;padding-top:6rem;padding-bottom:6rem;text-align:center;">
+  <div style="max-width:42rem;margin:0 auto;">
+    <h2 style="font-size:clamp(1.75rem,3vw,2.25rem);font-weight:300;letter-spacing:0.05em;margin:0 0 1rem;color:hsl(var(--foreground));">{{ section.settings.heading }}</h2>
+    <p style="font-size:0.875rem;font-weight:300;color:hsl(var(--muted-foreground));line-height:1.7;margin:0 0 2.5rem;">{{ section.settings.text }}</p>
+    {% if section.settings.button_label != blank %}
+      <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="kw-btn-primary" style="display:inline-block;text-decoration:none;">{{ section.settings.button_label }}</a>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home CTA",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find Your Signature" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Every fragrance in our collection is designed to become a part of you. Browse the full collection and discover which story resonates with yours."
+    },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Shop the Collection" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Home CTA" }]
+}
+{% endschema %}

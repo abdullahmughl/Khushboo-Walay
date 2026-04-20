@@ -1,0 +1,277 @@
+{% paginate collection.products by section.settings.products_per_page %}
+  {% if collection.handle == 'all' and section.settings.show_shop_hero %}
+    <section class="kw-shop-hero" style="position:relative;width:100%;aspect-ratio:21/9;min-height:16rem;overflow:hidden;">
+      {% if section.settings.shop_hero_image != blank %}
+        {{ section.settings.shop_hero_image | image_url: width: 2400 | image_tag: loading: 'eager', alt: section.settings.shop_hero_image.alt, style: 'width:100%;height:100%;object-fit:cover;' }}
+      {% endif %}
+      <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0.2), transparent);"></div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:2rem 1.5rem;">
+        {% if section.settings.shop_hero_heading != blank %}
+          <h1 style="font-size:clamp(1.75rem,4vw,3rem);font-weight:300;color:#fff;letter-spacing:0.05em;margin:0 0 0.5rem;">{{ section.settings.shop_hero_heading }}</h1>
+        {% endif %}
+        {% if section.settings.shop_hero_text != blank %}
+          <p style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.7);max-width:28rem;margin:0;">{{ section.settings.shop_hero_text }}</p>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+
+  <div class="kw-px" style="padding-top:1.5rem;">
+    <nav class="kw-breadcrumb" style="margin-bottom:1.5rem;">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span> / </span>
+      {% if collection.handle != 'all' %}
+        <a href="{{ routes.collections_url }}">Collections</a>
+        <span> / </span>
+      {% endif %}
+      <span style="color:hsl(var(--foreground));">{{ collection.title }}</span>
+    </nav>
+
+    <div style="margin-bottom:2rem;">
+      <h1 style="font-size:clamp(1.75rem,3vw,2.25rem);font-weight:300;letter-spacing:0.05em;margin:0 0 0.75rem;">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <div class="kw-rte" style="font-size:0.875rem;color:hsl(var(--muted-foreground));max-width:32rem;">{{ collection.description }}</div>
+      {% endif %}
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-bottom:1px solid hsl(var(--border));padding-bottom:1rem;margin-bottom:2rem;">
+      <p style="font-size:0.875rem;font-weight:300;color:hsl(var(--muted-foreground));margin:0;">
+        {{ 'collections.general.items_with_count' | t: count: collection.products_count }}
+      </p>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <button type="button" class="kw-filter-btn" style="font-size:0.875rem;font-weight:300;background:none;border:none;cursor:pointer;padding:0;" data-filter-open>
+          Filters
+          <span data-filter-count style="display:none;"></span>
+        </button>
+        {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+        <form method="get" action="{{ collection.url }}" id="CollectionSortForm-{{ section.id }}">
+          <label class="visually-hidden" for="SortBy-{{ section.id }}">Sort</label>
+          <select
+            name="sort_by"
+            id="SortBy-{{ section.id }}"
+            style="border:none;background:transparent;font-size:0.875rem;font-weight:300;cursor:pointer;"
+            onchange="this.form.submit()"
+          >
+            {% for option in collection.sort_options %}
+              <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      </div>
+    </div>
+
+    <div class="kw-sheet" data-filter-sheet aria-hidden="true">
+      <div class="kw-sheet__backdrop" data-filter-close></div>
+      <div class="kw-sheet__content">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid hsl(var(--border));">
+          <h2 style="font-size:1.125rem;font-weight:300;margin:0;">Filters</h2>
+          <button type="button" class="kw-icon-btn" data-filter-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon-close' %}</button>
+        </div>
+        <div style="margin-bottom:2rem;">
+          <h3 style="font-size:0.875rem;font-weight:300;margin:0 0 1rem;">Price Range</h3>
+          <div class="kw-filter-prices" style="display:flex;flex-direction:column;gap:0.75rem;">
+            {% for block in section.blocks %}
+              {% if block.type == 'price_filter' %}
+                <label style="display:flex;align-items:center;gap:0.75rem;font-size:0.875rem;cursor:pointer;">
+                  <input type="checkbox" name="price" value="{{ block.settings.label | escape }}" data-filter-price style="accent-color: hsl(var(--foreground));">
+                  {{ block.settings.label }}
+                </label>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        <div style="margin-bottom:2rem;">
+          <h3 style="font-size:0.875rem;font-weight:300;margin:0 0 1rem;">Size</h3>
+          <div class="kw-filter-sizes" style="display:flex;flex-direction:column;gap:0.75rem;">
+            {% for block in section.blocks %}
+              {% if block.type == 'size_filter' %}
+                <label style="display:flex;align-items:center;gap:0.75rem;font-size:0.875rem;cursor:pointer;">
+                  <input type="checkbox" name="size" value="{{ block.settings.value | escape }}" data-filter-size style="accent-color: hsl(var(--foreground));">
+                  {{ block.settings.label }}
+                </label>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        <button type="button" data-filter-clear style="font-size:0.875rem;font-weight:300;background:none;border:none;padding:0;text-decoration:underline;cursor:pointer;">Clear All</button>
+      </div>
+    </div>
+
+    <div class="kw-grid-products kw-plp-grid" data-plp-grid>
+      {% for product in collection.products %}
+        {% assign v = product.selected_or_first_available_variant %}
+        <div
+          class="kw-plp-item"
+          data-price-cents="{{ v.price }}"
+          data-size-text="{{ v.title | escape }}"
+          data-product-title="{{ product.title | escape }}"
+        >
+          {% render 'card-product', product: product %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if paginate.pages > 1 %}
+      <nav style="margin-top:3rem;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+        {% if paginate.previous %}
+          <a href="{{ paginate.previous.url }}" style="font-size:0.875rem;text-decoration:underline;">Previous</a>
+        {% endif %}
+        {% for part in paginate.parts %}
+          {% if part.is_link %}
+            <a href="{{ part.url }}" style="font-size:0.875rem;">{{ part.title }}</a>
+          {% else %}
+            <span style="font-size:0.875rem;font-weight:500;">{{ part.title }}</span>
+          {% endif %}
+        {% endfor %}
+        {% if paginate.next %}
+          <a href="{{ paginate.next.url }}" style="font-size:0.875rem;text-decoration:underline;">Next</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </div>
+
+  <script>
+    (function () {
+      var sheet = document.querySelector('[data-filter-sheet]');
+      if (!sheet) return;
+      var openBtn = document.querySelector('[data-filter-open]');
+      var items = [].slice.call(document.querySelectorAll('.kw-plp-item'));
+
+      function openSheet() {
+        sheet.classList.add('is-open');
+        sheet.setAttribute('aria-hidden', 'false');
+      }
+      function closeSheet() {
+        sheet.classList.remove('is-open');
+        sheet.setAttribute('aria-hidden', 'true');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSheet);
+      sheet.querySelectorAll('[data-filter-close]').forEach(function (el) {
+        el.addEventListener('click', closeSheet);
+      });
+
+      function parseRanges() {
+        return {
+          'Under PKR 10,000': [0, 1000000],
+          'PKR 10,000 – 15,000': [1000000, 1500000],
+          'PKR 15,000 – 20,000': [1500000, 2000000],
+          'Over PKR 20,000': [2000000, 999999999999]
+        };
+      }
+      var ranges = parseRanges();
+
+      function applyFilters() {
+        var priceChecks = [].slice.call(sheet.querySelectorAll('[data-filter-price]:checked')).map(function (c) {
+          return c.value;
+        });
+        var sizeChecks = [].slice.call(sheet.querySelectorAll('[data-filter-size]:checked')).map(function (c) {
+          return c.value;
+        });
+        var countEl = document.querySelector('[data-filter-count]');
+        var n = priceChecks.length + sizeChecks.length;
+        if (countEl) {
+          countEl.style.display = n ? 'inline' : 'none';
+          countEl.textContent = n ? '(' + n + ')' : '';
+        }
+        items.forEach(function (el) {
+          var cents = parseInt(el.getAttribute('data-price-cents'), 10) || 0;
+          var size = el.getAttribute('data-size-text') || '';
+          var okPrice =
+            priceChecks.length === 0 ||
+            priceChecks.some(function (label) {
+              var r = ranges[label];
+              return r && cents >= r[0] && cents < r[1];
+            });
+          var okSize = sizeChecks.length === 0 || sizeChecks.some(function (s) {
+            return size.indexOf(s) >= 0;
+          });
+          el.style.display = okPrice && okSize ? '' : 'none';
+        });
+      }
+
+      sheet.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+        cb.addEventListener('change', applyFilters);
+      });
+      var clearBtn = sheet.querySelector('[data-filter-clear]');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          sheet.querySelectorAll('input[type="checkbox"]').forEach(function (c) {
+            c.checked = false;
+          });
+          applyFilters();
+        });
+      }
+    })();
+  </script>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Collection product grid",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24,
+      "label": "Products per page"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shop_hero",
+      "label": "Show shop hero on All products",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "shop_hero_image",
+      "label": "Shop hero image"
+    },
+    {
+      "type": "text",
+      "id": "shop_hero_heading",
+      "label": "Shop hero heading",
+      "default": "The Collection"
+    },
+    {
+      "type": "textarea",
+      "id": "shop_hero_text",
+      "label": "Shop hero text",
+      "default": "Discover every fragrance in the Khushboo Walay repertoire"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "price_filter",
+      "name": "Price filter option",
+      "settings": [{ "type": "text", "id": "label", "label": "Label", "default": "Under PKR 10,000" }]
+    },
+    {
+      "type": "size_filter",
+      "name": "Size filter option",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "30ml" },
+        { "type": "text", "id": "value", "label": "Match in variant title", "default": "30ml" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection grid",
+      "blocks": [
+        { "type": "price_filter", "settings": { "label": "Under PKR 10,000" } },
+        { "type": "price_filter", "settings": { "label": "PKR 10,000 – 15,000" } },
+        { "type": "price_filter", "settings": { "label": "PKR 15,000 – 20,000" } },
+        { "type": "price_filter", "settings": { "label": "Over PKR 20,000" } },
+        { "type": "size_filter", "settings": { "label": "30ml", "value": "30ml" } },
+        { "type": "size_filter", "settings": { "label": "50ml", "value": "50ml" } },
+        { "type": "size_filter", "settings": { "label": "100ml", "value": "100ml" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

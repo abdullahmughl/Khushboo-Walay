@@ -1,0 +1,15 @@
+<div class="kw-px" style="padding-top:3rem;padding-bottom:4rem;">
+  <div class="kw-container rte kw-rte" style="max-width:48rem;margin:0 auto;">
+    <h1 style="font-size:clamp(2rem,4vw,3rem);font-weight:300;letter-spacing:0.05em;margin:0 0 2rem;">{{ page.title }}</h1>
+    {{ page.content }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "section",
+  "class": "section-main-page",
+  "settings": []
+}
+{% endschema %}

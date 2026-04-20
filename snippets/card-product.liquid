@@ -1,0 +1,28 @@
+{% assign v = product.selected_or_first_available_variant %}
+<div class="kw-product-card group">
+  <a href="{{ product.url }}" class="block">
+    <div class="kw-product-card__media">
+      {% if product.featured_media %}
+        {{ product.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', alt: product.title, class: 'kw-product-card__img', widths: '400, 600, 800' }}
+      {% else %}
+        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:hsl(var(--muted-foreground));font-size:0.75rem;">No image</div>
+      {% endif %}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.25rem;">
+      <h3 style="font-size:0.875rem;font-weight:500;margin:0;color:hsl(var(--foreground));">{{ product.title }}</h3>
+      <p style="font-size:0.875rem;font-weight:300;color:hsl(var(--muted-foreground));margin:0;">
+        {{ v.price | money }}
+      </p>
+    </div>
+  </a>
+  {% if v.available %}
+    <button
+      type="button"
+      data-add-to-cart
+      data-variant-id="{{ v.id }}"
+      style="margin-top:0.5rem;font-size:0.75rem;font-weight:300;background:none;border:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:hsl(var(--foreground));"
+    >
+      Add to Bag
+    </button>
+  {% endif %}
+</div>

@@ -1,0 +1,107 @@
+<header class="kw-header" data-section-id="{{ section.id }}">
+  <nav class="kw-nav" aria-label="{{ 'sections.header.menu' | t }}">
+    <div class="kw-nav__inner">
+      <button
+        type="button"
+        class="kw-icon-btn kw-nav__toggle"
+        data-mobile-nav-toggle
+        aria-expanded="false"
+        aria-controls="MobileNav"
+        aria-label="{{ 'sections.header.menu' | t }}"
+      >
+        <span class="kw-hamburger" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+
+      <div class="kw-nav__links">
+        {% if section.settings.menu != blank %}
+          {% for link in section.settings.menu.links %}
+            <a href="{{ link.url }}" class="kw-nav__link">{{ link.title }}</a>
+          {% endfor %}
+        {% else %}
+          <a href="{{ routes.all_products_collection_url }}" class="kw-nav__link">Shop</a>
+          <a href="{{ routes.collections_url }}" class="kw-nav__link">Collections</a>
+          <a href="{% if pages['about'] != blank %}{{ pages['about'].url }}{% else %}{{ routes.root_url }}pages/about{% endif %}" class="kw-nav__link">Our Story</a>
+          <a href="{% if pages['fragrance-guide'] != blank %}{{ pages['fragrance-guide'].url }}{% else %}{{ routes.root_url }}pages/fragrance-guide{% endif %}" class="kw-nav__link">Fragrance Guide</a>
+        {% endif %}
+      </div>
+
+      <div class="kw-nav__logo">
+        <a href="{{ routes.root_url }}" style="color:hsl(var(--foreground));">
+          {{ section.settings.logo_text | default: settings.logo_text | default: 'KHUSHBOO WALAY' }}
+        </a>
+      </div>
+
+      <div class="kw-nav__icons">
+        <a href="{{ routes.account_login_url }}" class="kw-icon-btn kw-only-desktop" aria-label="{{ 'sections.header.account' | t }}">
+          {% render 'icon-account' %}
+        </a>
+        <button type="button" class="kw-icon-btn" data-cart-drawer-open aria-label="{{ 'sections.header.cart' | t }}" style="position:relative;">
+          {% render 'icon-bag' %}
+          <span data-cart-count style="position:absolute;top:50%;left:50%;transform:translate(-50%,-65%);font-size:0.5rem;font-weight:600;">{{ cart.item_count }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="MobileNav" class="kw-nav__mobile" data-mobile-nav aria-hidden="true">
+      <div class="kw-px" style="padding-top:2rem;padding-bottom:2rem;">
+        {% if section.settings.menu != blank %}
+          {% for link in section.settings.menu.links %}
+            <a href="{{ link.url }}" class="kw-nav__mobile-link">{{ link.title }}</a>
+          {% endfor %}
+        {% else %}
+          <a href="{{ routes.all_products_collection_url }}" class="kw-nav__mobile-link">Shop</a>
+          <a href="{{ routes.collections_url }}" class="kw-nav__mobile-link">Collections</a>
+          <a href="{% if pages['about'] != blank %}{{ pages['about'].url }}{% else %}{{ routes.root_url }}pages/about{% endif %}" class="kw-nav__mobile-link">Our Story</a>
+          <a href="{% if pages['fragrance-guide'] != blank %}{{ pages['fragrance-guide'].url }}{% else %}{{ routes.root_url }}pages/fragrance-guide{% endif %}" class="kw-nav__mobile-link">Fragrance Guide</a>
+          <a href="{% if pages['craft'] != blank %}{{ pages['craft'].url }}{% else %}{{ routes.root_url }}pages/craft{% endif %}" class="kw-nav__mobile-link">Craftsmanship</a>
+          <a href="{% if pages['faq'] != blank %}{{ pages['faq'].url }}{% else %}{{ routes.root_url }}pages/faq{% endif %}" class="kw-nav__mobile-link">FAQ</a>
+          <a href="{% if pages['contact'] != blank %}{{ pages['contact'].url }}{% else %}{{ routes.root_url }}pages/contact{% endif %}" class="kw-nav__mobile-link">Contact</a>
+          <a href="{{ routes.account_login_url }}" class="kw-nav__mobile-link">Account</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .kw-hamburger { width: 1.25rem; height: 1.25rem; position: relative; display: block; }
+  .kw-hamburger span {
+    position: absolute; left: 0; width: 100%; height: 1px; background: currentColor;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .kw-hamburger span:nth-child(1) { top: 0.375rem; }
+  .kw-hamburger span:nth-child(2) { top: 0.625rem; }
+  .kw-hamburger span:nth-child(3) { top: 0.875rem; }
+  .kw-nav__mobile-link {
+    display: block; padding: 0.5rem 0; font-size: 1.125rem; font-weight: 300;
+    color: hsl(var(--foreground));
+  }
+  .kw-nav__mobile-link:hover { color: hsl(var(--muted-foreground)); }
+  .kw-only-desktop { display: none !important; }
+  @media (min-width: 1024px) {
+    .kw-only-desktop { display: block !important; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "KHUSHBOO WALAY"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "info": "If empty, default fragrance links are used (create Pages with matching handles)."
+    }
+  ]
+}
+{% endschema %}

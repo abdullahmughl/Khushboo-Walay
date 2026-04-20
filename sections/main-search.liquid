@@ -1,0 +1,39 @@
+<div class="kw-px" style="padding:3rem 1.5rem;">
+  <div class="kw-container" style="max-width:72rem;margin:0 auto;">
+    <h1 style="font-size:1.75rem;font-weight:300;margin:0 0 2rem;">
+      {% if search.performed %}
+        Search results for “{{ search.terms }}”
+      {% else %}
+        Search
+      {% endif %}
+    </h1>
+    {% if search.performed %}
+      {% paginate search.results by 24 %}
+        <div class="kw-grid-products">
+          {% for item in search.results %}
+            {% case item.object_type %}
+              {% when 'product' %}
+                <div>{% render 'card-product', product: item %}</div>
+            {% endcase %}
+          {% endfor %}
+        </div>
+        {% if paginate.pages > 1 %}
+          <nav style="margin-top:2rem;">{{ paginate | default_pagination }}</nav>
+        {% endif %}
+      {% endpaginate %}
+    {% else %}
+      <form action="{{ routes.search_url }}" method="get" role="search" style="max-width:24rem;">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search" style="width:100%;padding:0.75rem;border:1px solid hsl(var(--border));">
+        <button type="submit" class="kw-btn-primary" style="margin-top:1rem;">Search</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Search results",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

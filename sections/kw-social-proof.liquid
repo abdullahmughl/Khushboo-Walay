@@ -1,0 +1,74 @@
+<section class="kw-px" style="width:100%;padding-top:6rem;padding-bottom:6rem;background:hsl(var(--foreground));color:hsl(var(--background));">
+  <div style="max-width:64rem;margin:0 auto;">
+    <p style="font-size:0.75rem;letter-spacing:0.4em;text-transform:uppercase;color:rgba(255,255,255,0.5);text-align:center;margin:0 0 4rem;">{{ section.settings.eyebrow }}</p>
+    <div style="display:grid;grid-template-columns:1fr;gap:3rem;">
+      <style>
+        @media (min-width: 768px) {
+          .kw-testimonial-grid { grid-template-columns: repeat(3, 1fr) !important; }
+        }
+      </style>
+      <div class="kw-testimonial-grid" style="display:grid;grid-template-columns:1fr;gap:3rem;">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'quote' %}
+              <div {{ block.shopify_attributes }} style="text-align:center;">
+                <p style="font-size:0.875rem;font-weight:300;line-height:1.6;color:rgba(255,255,255,0.8);margin:0 0 1.5rem;font-style:italic;">"{{ block.settings.quote }}"</p>
+                <p style="font-size:0.875rem;font-weight:500;margin:0;">{{ block.settings.author }}</p>
+                <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin:0.25rem 0 0;">{{ block.settings.location }}</p>
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Social proof",
+  "tag": "section",
+  "settings": [{ "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What Our Clients Say" }],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote" },
+        { "type": "text", "id": "author", "label": "Author" },
+        { "type": "text", "id": "location", "label": "Location" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social proof",
+      "blocks": [
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "The most captivating scent I've ever worn. People stop me on the street to ask what I'm wearing.",
+            "author": "Aisha K.",
+            "location": "Dubai"
+          }
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "Noir Absolu is a masterpiece. Rich without being heavy, mysterious without being dark. Pure artistry.",
+            "author": "James L.",
+            "location": "London"
+          }
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "I've collected luxury fragrances for years. Khushboo Walay is the only house that truly surprises me every time.",
+            "author": "Sofia M.",
+            "location": "Milan"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

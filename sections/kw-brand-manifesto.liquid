@@ -1,0 +1,42 @@
+<section class="kw-px" style="width:100%;padding-top:6rem;padding-bottom:6rem;">
+  <div style="max-width:48rem;margin:0 auto;text-align:center;">
+    {% if section.settings.eyebrow != blank %}
+      <p style="font-size:0.75rem;letter-spacing:0.4em;text-transform:uppercase;color:hsl(var(--muted-foreground));margin:0 0 2rem;">{{ section.settings.eyebrow }}</p>
+    {% endif %}
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'statement' %}
+          <p {{ block.shopify_attributes }} style="font-size:clamp(1.25rem,3vw,1.875rem);font-weight:300;color:hsl(var(--foreground));line-height:1.5;margin:0 0 2rem;">
+            {{ block.settings.text }}
+          </p>
+      {% endcase %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand manifesto",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our Philosophy" }
+  ],
+  "blocks": [
+    {
+      "type": "statement",
+      "name": "Statement",
+      "settings": [{ "type": "textarea", "id": "text", "label": "Text" }]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand manifesto",
+      "blocks": [
+        { "type": "statement", "settings": { "text": "We don't follow trends. We compose legacies." } },
+        { "type": "statement", "settings": { "text": "Every bottle holds a world — rare, intimate, unforgettable." } },
+        { "type": "statement", "settings": { "text": "Crafted for those who understand that scent is the most powerful form of self-expression." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

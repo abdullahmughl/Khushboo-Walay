@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 24,
+        "show_shop_hero": true,
+        "shop_hero_heading": "The Collection",
+        "shop_hero_text": "Discover every fragrance in the Khushboo Walay repertoire"
+      },
+      "blocks": {
+        "pf1": { "type": "price_filter", "settings": { "label": "Under PKR 10,000" } },
+        "pf2": { "type": "price_filter", "settings": { "label": "PKR 10,000 – 15,000" } },
+        "pf3": { "type": "price_filter", "settings": { "label": "PKR 15,000 – 20,000" } },
+        "pf4": { "type": "price_filter", "settings": { "label": "Over PKR 20,000" } },
+        "sf1": { "type": "size_filter", "settings": { "label": "30ml", "value": "30ml" } },
+        "sf2": { "type": "size_filter", "settings": { "label": "50ml", "value": "50ml" } },
+        "sf3": { "type": "size_filter", "settings": { "label": "100ml", "value": "100ml" } }
+      },
+      "block_order": ["pf1", "pf2", "pf3", "pf4", "sf1", "sf2", "sf3"]
+    }
+  },
+  "order": ["main"]
+}

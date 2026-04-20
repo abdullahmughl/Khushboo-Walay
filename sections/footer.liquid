@@ -1,0 +1,80 @@
+<footer class="kw-footer" style="width:100%;background:hsl(var(--foreground));color:hsl(var(--background));padding:4rem 1.5rem 1rem;margin-top:6rem;">
+  <div class="kw-container" style="max-width:72rem;">
+    <div class="kw-footer-cols" style="display:grid;grid-template-columns:1fr;gap:3rem;margin-bottom:4rem;">
+      <style>
+        @media (min-width: 768px) {
+          .kw-footer-cols { grid-template-columns: repeat(4, 1fr); }
+        }
+      </style>
+      <div>
+        <h3 style="font-size:1.25rem;letter-spacing:0.2em;font-weight:300;margin:0 0 1rem;">{{ section.settings.brand_title }}</h3>
+        <p style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.6;max-width:18rem;margin:0;">
+          {{ section.settings.brand_text }}
+        </p>
+      </div>
+      <div>
+        <h4 style="font-size:0.875rem;font-weight:400;margin:0 0 1rem;letter-spacing:0.05em;">Shop</h4>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:0.5rem;"><a href="{{ routes.all_products_collection_url }}" style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.6);">All Fragrances</a></li>
+          <li style="margin-bottom:0.5rem;"><a href="{{ routes.collections_url }}" style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.6);">Collections</a></li>
+          <li style="margin-bottom:0.5rem;"><a href="{% if pages['fragrance-guide'] != blank %}{{ pages['fragrance-guide'].url }}{% else %}{{ routes.root_url }}pages/fragrance-guide{% endif %}" style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.6);">Fragrance Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:0.875rem;font-weight:400;margin:0 0 1rem;">About</h4>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:0.5rem;"><a href="{% if pages['about'] != blank %}{{ pages['about'].url }}{% else %}{{ routes.root_url }}pages/about{% endif %}" style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.6);">Our Story</a></li>
+          <li style="margin-bottom:0.5rem;"><a href="{% if pages['craft'] != blank %}{{ pages['craft'].url }}{% else %}{{ routes.root_url }}pages/craft{% endif %}" style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.6);">Craftsmanship</a></li>
+          <li style="margin-bottom:0.5rem;"><a href="{% if pages['contact'] != blank %}{{ pages['contact'].url }}{% else %}{{ routes.root_url }}pages/contact{% endif %}" style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.6);">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:0.875rem;font-weight:400;margin:0 0 1rem;">Support</h4>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:0.5rem;"><a href="{% if pages['faq'] != blank %}{{ pages['faq'].url }}{% else %}{{ routes.root_url }}pages/faq{% endif %}" style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.6);">FAQ</a></li>
+          {% if shop.shipping_policy %}
+            <li style="margin-bottom:0.5rem;"><a href="{{ shop.shipping_policy.url }}" style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.6);">Shipping Policy</a></li>
+          {% endif %}
+          {% if shop.refund_policy %}
+            <li style="margin-bottom:0.5rem;"><a href="{{ shop.refund_policy.url }}" style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.6);">Refund Policy</a></li>
+          {% endif %}
+          {% if shop.privacy_policy %}
+            <li style="margin-bottom:0.5rem;"><a href="{{ shop.privacy_policy.url }}" style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.6);">Privacy Policy</a></li>
+          {% endif %}
+          {% if shop.terms_of_service %}
+            <li style="margin-bottom:0.5rem;"><a href="{{ shop.terms_of_service.url }}" style="font-size:0.875rem;font-weight:300;color:rgba(255,255,255,0.6);">Terms of Service</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.2);padding-top:1rem;">
+      <p style="font-size:0.75rem;font-weight:300;color:rgba(255,255,255,0.4);text-align:center;margin:0;">
+        &copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_title }}. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .kw-footer a:hover { color: rgba(255,255,255,1) !important; }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_title",
+      "label": "Brand title",
+      "default": "KHUSHBOO WALAY"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_text",
+      "label": "Brand description",
+      "default": "Luxury fragrances composed from the world's rarest botanicals. Each scent tells a story."
+    }
+  ]
+}
+{% endschema %}

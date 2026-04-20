@@ -1,0 +1,67 @@
+<section class="kw-px" style="width:100%;padding:5rem 1.5rem;">
+  <div style="max-width:72rem;margin:0 auto;display:grid;grid-template-columns:1fr;gap:1.5rem;">
+    <style>
+      @media (min-width: 768px) {
+        .kw-col-links { grid-template-columns: repeat(3, 1fr) !important; }
+      }
+    </style>
+    <div class="kw-col-links" style="display:grid;grid-template-columns:1fr;gap:1.5rem;">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'collection_card' %}
+            {% assign c = block.settings.collection %}
+            <div {{ block.shopify_attributes }}>
+              {% if c != blank %}
+                <a
+                  href="{{ c.url }}"
+                  style="display:block;border:1px solid hsl(var(--border));padding:2rem;text-align:center;transition:background 0.2s;"
+                  class="kw-col-card"
+                >
+                  <h3 style="font-size:1.125rem;font-weight:300;letter-spacing:0.05em;margin:0 0 0.5rem;color:hsl(var(--foreground));">{{ block.settings.title | default: c.title }}</h3>
+                  <p style="font-size:0.875rem;color:hsl(var(--muted-foreground));margin:0;">{{ block.settings.description }}</p>
+                </a>
+              {% endif %}
+            </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<style>.kw-col-card:hover { background: hsl(var(--secondary) / 0.3); }</style>
+
+{% schema %}
+{
+  "name": "Collection links",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Title override" },
+        { "type": "textarea", "id": "description", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection links",
+      "blocks": [
+        {
+          "type": "collection_card",
+          "settings": { "title": "Woody & Oud", "description": "Deep, smoky, and mysterious" }
+        },
+        {
+          "type": "collection_card",
+          "settings": { "title": "Floral", "description": "Elegant and romantic" }
+        },
+        {
+          "type": "collection_card",
+          "settings": { "title": "Fresh & Citrus", "description": "Bright and energizing" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

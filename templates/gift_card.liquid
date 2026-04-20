@@ -1,0 +1,16 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gift card — {{ shop.name }}</title>
+  {{ content_for_header }}
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+</head>
+<body class="kw-body" style="padding:2rem;text-align:center;">
+  <p style="font-size:0.875rem;color:hsl(var(--muted-foreground));">Gift card balance</p>
+  <p style="font-size:2rem;font-weight:300;">{{ gift_card.balance | money }}</p>
+  <code style="font-size:0.875rem;">{{ gift_card.code }}</code>
+</body>
+</html>

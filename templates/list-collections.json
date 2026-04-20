@@ -1,0 +1,40 @@
+{
+  "sections": {
+    "main": {
+      "type": "kw-list-collections",
+      "settings": {},
+      "blocks": {
+        "t1": {
+          "type": "collection_tile",
+          "settings": {
+            "title": "Woody & Oud",
+            "description": "Deep, smoky, and enigmatic — for those who wear presence like armor."
+          }
+        },
+        "t2": {
+          "type": "collection_tile",
+          "settings": {
+            "title": "Floral",
+            "description": "Elegant, romantic, and timeless — the language of petals and emotion."
+          }
+        },
+        "t3": {
+          "type": "collection_tile",
+          "settings": {
+            "title": "Fresh & Citrus",
+            "description": "Bright, invigorating, and clean — bottled sunlight for every day."
+          }
+        },
+        "t4": {
+          "type": "collection_tile",
+          "settings": {
+            "title": "Oriental",
+            "description": "Warm, spiced, and seductive — stories told through amber and incense."
+          }
+        }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"]
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,53 @@
+<section class="kw-px" style="width:100%;padding-top:5rem;padding-bottom:5rem;">
+  <div style="max-width:72rem;margin:0 auto;display:grid;grid-template-columns:1fr;gap:3rem;align-items:center;">
+    <style>
+      @media (min-width: 768px) {
+        .kw-editorial-split { grid-template-columns: 1fr 1fr !important; }
+      }
+    </style>
+    <div class="kw-editorial-split" style="display:grid;grid-template-columns:1fr;gap:3rem;align-items:center;">
+      <div>
+        <h2 style="font-size:clamp(1.5rem,3vw,1.875rem);font-weight:300;letter-spacing:0.05em;margin:0 0 1.5rem;line-height:1.2;color:hsl(var(--foreground));">{{ section.settings.heading }}</h2>
+        <p style="font-size:0.875rem;font-weight:300;color:hsl(var(--muted-foreground));line-height:1.7;margin:0 0 1rem;max-width:28rem;">{{ section.settings.text_1 }}</p>
+        <p style="font-size:0.875rem;font-weight:300;color:hsl(var(--muted-foreground));line-height:1.7;margin:0;max-width:28rem;">{{ section.settings.text_2 }}</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        {% if section.settings.image_1 != blank %}
+          <div style="aspect-ratio:3/4;overflow:hidden;">
+            {{ section.settings.image_1 | image_url: width: 800 | image_tag: loading: 'lazy', alt: section.settings.image_1.alt, style: 'width:100%;height:100%;object-fit:cover;' }}
+          </div>
+        {% endif %}
+        {% if section.settings.image_2 != blank %}
+          <div style="aspect-ratio:3/4;overflow:hidden;margin-top:2rem;">
+            {{ section.settings.image_2 | image_url: width: 800 | image_tag: loading: 'lazy', alt: section.settings.image_2.alt, style: 'width:100%;height:100%;object-fit:cover;' }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial split",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Composed with Intention" },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Paragraph 1",
+      "default": "Each fragrance is a journey — from the first bright notes to the lingering warmth of the dry down. We source rare botanicals and blend them with patience, creating scents that evolve beautifully on your skin."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Paragraph 2",
+      "default": "No shortcuts. No synthetics. Just the purest expression of nature, distilled into every bottle."
+    },
+    { "type": "image_picker", "id": "image_1", "label": "Image 1" },
+    { "type": "image_picker", "id": "image_2", "label": "Image 2" }
+  ],
+  "presets": [{ "name": "Editorial split" }]
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+.kw-rte,
+.rte {
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.rte img {
+  max-width: 100%;
+  height: auto;
+}
+
+.rte a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
