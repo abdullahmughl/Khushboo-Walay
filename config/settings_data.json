@@ -1,5 +1,35 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-  "current": "Default",
+  "current": {
+    "logo_text": "KHUSHBOO WALAY",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo_text": "KHUSHBOO WALAY",
+          "logo_image": "shopify://shop_images/Khushboo_Walay_Logo.png",
+          "logo_alignment": "left",
+          "menu": ""
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "brand_title": "KHUSHBOO WALAY",
+          "brand_text": "Luxury fragrances composed from the world's rarest botanicals. Each scent tells a story."
+        }
+      }
+    },
+    "content_for_index": []
+  },
   "presets": {
     "Default": {
       "logo_text": "KHUSHBOO WALAY"
