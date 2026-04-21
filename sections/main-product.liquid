@@ -9,148 +9,141 @@
   </nav>
 
   <div class="kw-container" style="max-width:100%;">
-    <div style="display:grid;grid-template-columns:1fr;gap:2rem;margin-bottom:4rem;">
-      <style>
-        @media (min-width: 1024px) {
-          .kw-pdp-grid { grid-template-columns: 1fr 1fr !important; gap: 4rem; }
-        }
-      </style>
-      <div class="kw-pdp-grid" style="display:grid;grid-template-columns:1fr;gap:2rem;">
-        <div>
-          <div class="kw-pdp-main-media" style="aspect-ratio:3/4;overflow:hidden;background:hsl(0 0% 96% / 0.1);margin-bottom:1rem;">
-            {% if current_variant.featured_media %}
-              {{ current_variant.featured_media | image_url: width: 1400 | image_tag: id: 'ProductMainImage', loading: 'eager', alt: product.title, style: 'width:100%;height:100%;object-fit:cover;' }}
-            {% elsif product.featured_media %}
-              {{ product.featured_media | image_url: width: 1400 | image_tag: id: 'ProductMainImage', loading: 'eager', alt: product.title, style: 'width:100%;height:100%;object-fit:cover;' }}
-            {% else %}
-              <div style="display:flex;align-items:center;justify-content:center;height:100%;color:hsl(var(--muted-foreground));">No image available</div>
-            {% endif %}
-          </div>
-          {% if product.media.size > 1 %}
-            <div class="kw-pdp-thumbs" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-              {% for media in product.media %}
-                <button
-                  type="button"
-                  class="kw-pdp-thumb{% if forloop.first %} is-active{% endif %}"
-                  data-media-src="{{ media | image_url: width: 1400 }}"
-                  style="width:4rem;height:5rem;padding:0;border:1px solid {% if forloop.first %}hsl(var(--foreground)){% else %}hsl(var(--border)){% endif %};overflow:hidden;cursor:pointer;background:none;"
-                >
-                  {{ media | image_url: width: 200 | image_tag: alt: '', style: 'width:100%;height:100%;object-fit:cover;' }}
-                </button>
-              {% endfor %}
-            </div>
+    <div class="kw-pdp-grid">
+      <div class="kw-pdp-grid__media">
+        <div class="kw-pdp-main-media">
+          {% if current_variant.featured_media %}
+            {{ current_variant.featured_media | image_url: width: 1400 | image_tag: id: 'ProductMainImage', loading: 'eager', alt: product.title, class: 'kw-pdp-main-media__img' }}
+          {% elsif product.featured_media %}
+            {{ product.featured_media | image_url: width: 1400 | image_tag: id: 'ProductMainImage', loading: 'eager', alt: product.title, class: 'kw-pdp-main-media__img' }}
+          {% else %}
+            <div class="kw-pdp-main-media__placeholder">No image available</div>
           {% endif %}
         </div>
+        {% if product.media.size > 1 %}
+          <div class="kw-pdp-thumbs" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            {% for media in product.media %}
+              <button
+                type="button"
+                class="kw-pdp-thumb{% if forloop.first %} is-active{% endif %}"
+                data-media-src="{{ media | image_url: width: 1400 }}"
+                style="width:4rem;height:5rem;padding:0;border:1px solid {% if forloop.first %}hsl(var(--foreground)){% else %}hsl(var(--border)){% endif %};overflow:hidden;cursor:pointer;background:none;"
+              >
+                {{ media | image_url: width: 200 | image_tag: alt: '', style: 'width:100%;height:100%;object-fit:cover;' }}
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
 
-        <div style="position:sticky;top:6rem;align-self:start;">
-          <h1 style="font-size:clamp(1.5rem,2vw,1.875rem);font-weight:300;letter-spacing:0.05em;margin:0 0 0.5rem;">{{ product.title }}</h1>
-          <p id="ProductPrice-{{ section.id }}" style="font-size:1.125rem;font-weight:300;margin:0 0 1.5rem;">{{ current_variant.price | money }}</p>
+      <div class="kw-pdp-grid__info">
+        <h1 style="font-size:clamp(1.5rem,2vw,1.875rem);font-weight:300;letter-spacing:0.05em;margin:0 0 0.5rem;">{{ product.title }}</h1>
+        <p id="ProductPrice-{{ section.id }}" style="font-size:1.125rem;font-weight:300;margin:0 0 1.5rem;">{{ current_variant.price | money }}</p>
 
-          {% if product.description != blank %}
-            <div class="kw-rte" style="font-size:0.875rem;color:hsl(var(--muted-foreground));line-height:1.6;margin-bottom:1.5rem;">{{ product.description }}</div>
-          {% endif %}
+        {% if product.description != blank %}
+          <div class="kw-rte" style="font-size:0.875rem;color:hsl(var(--muted-foreground));line-height:1.6;margin-bottom:1.5rem;">{{ product.description }}</div>
+        {% endif %}
 
-          {% assign top_notes = product.metafields.custom.top_notes.value %}
-          {% assign heart_notes = product.metafields.custom.heart_notes.value %}
-          {% assign base_notes = product.metafields.custom.base_notes.value %}
-          {% if top_notes != blank or heart_notes != blank or base_notes != blank %}
-            <div style="border:1px solid hsl(var(--border));padding:1rem;margin-bottom:1.5rem;">
-              <p style="font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:hsl(var(--muted-foreground));margin:0 0 0.5rem;">Key Notes</p>
-              <p style="font-size:0.875rem;font-weight:300;margin:0;color:hsl(var(--foreground));">
-                {{ top_notes }}{% if heart_notes != blank %} · {{ heart_notes }}{% endif %}{% if base_notes != blank %} · {{ base_notes }}{% endif %}
+        {% assign top_notes = product.metafields.custom.top_notes.value %}
+        {% assign heart_notes = product.metafields.custom.heart_notes.value %}
+        {% assign base_notes = product.metafields.custom.base_notes.value %}
+        {% if top_notes != blank or heart_notes != blank or base_notes != blank %}
+          <div style="border:1px solid hsl(var(--border));padding:1rem;margin-bottom:1.5rem;">
+            <p style="font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:hsl(var(--muted-foreground));margin:0 0 0.5rem;">Key Notes</p>
+            <p style="font-size:0.875rem;font-weight:300;margin:0;color:hsl(var(--foreground));">
+              {{ top_notes }}{% if heart_notes != blank %} · {{ heart_notes }}{% endif %}{% if base_notes != blank %} · {{ base_notes }}{% endif %}
+            </p>
+          </div>
+        {% endif %}
+
+        <div data-ajax-product-form>
+          {% capture product_form_id %}product-form-{{ section.id }}{% endcapture %}
+          {% form 'product', product, id: product_form_id %}
+            <select name="id" id="variant-select-{{ section.id }}" style="display:none;" aria-hidden="true">
+              {% for variant in product.variants %}
+                <option
+                  value="{{ variant.id }}"
+                  {% if variant == current_variant %}selected{% endif %}
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  {{ variant.title }}
+                </option>
+              {% endfor %}
+            </select>
+
+            {% unless product.has_only_default_variant %}
+              {% for option in product.options_with_values %}
+                {% assign opt_idx = forloop.index0 %}
+                <div style="margin-bottom:1rem;">
+                  <p style="font-size:0.875rem;font-weight:500;margin:0 0 0.75rem;">{{ option.name }}</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                    {% for value in option.values %}
+                      <button
+                        type="button"
+                        class="kw-variant-opt{% if option.selected_value == value %} is-selected{% endif %}"
+                        data-option-index="{{ opt_idx }}"
+                        data-value="{{ value | escape }}"
+                        style="padding:0.5rem 1rem;font-size:0.875rem;font-weight:300;border:1px solid {% if option.selected_value == value %}hsl(var(--foreground)){% else %}hsl(var(--border)){% endif %};background:{% if option.selected_value == value %}hsl(var(--foreground))){% else %}transparent{% endif %};color:{% if option.selected_value == value %}hsl(var(--background)){% else %}hsl(var(--foreground)){% endif %};cursor:pointer;"
+                      >
+                        {{ value }}
+                      </button>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endfor %}
+            {% endunless %}
+
+            <button
+              type="submit"
+              name="add"
+              id="ProductSubmit-{{ section.id }}"
+              class="kw-btn-primary"
+              style="width:100%;margin-top:0.5rem;"
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {% if current_variant.available %}
+                {{ 'products.product.add_to_cart' | t }}
+              {% else %}
+                {{ 'products.product.sold_out' | t }}
+              {% endif %}
+            </button>
+          {% endform %}
+        </div>
+
+        <div class="kw-acc" style="margin-top:1.5rem;border-top:1px solid hsl(var(--border));">
+          <div class="kw-accordion-item is-open">
+            <button type="button" class="kw-accordion-trigger" data-acc-trigger aria-expanded="true">
+              Product Details <span aria-hidden="true">−</span>
+            </button>
+            <div class="kw-accordion-panel" data-acc-panel>
+              <ul style="margin:0;padding-left:1.25rem;">
+                <li>Eau de Parfum concentration</li>
+                <li>Handcrafted in small batches</li>
+                <li>Natural ingredients ethically sourced</li>
+                <li>Unisex — designed for all</li>
+              </ul>
+            </div>
+          </div>
+          <div class="kw-accordion-item">
+            <button type="button" class="kw-accordion-trigger" data-acc-trigger aria-expanded="false">
+              Shipping & Returns <span aria-hidden="true">+</span>
+            </button>
+            <div class="kw-accordion-panel" data-acc-panel hidden>
+              <p style="margin:0 0 0.5rem;">Free shipping on orders above PKR 15,000. Domestic delivery in 3–5 business days.</p>
+              <p style="margin:0;">
+                Returns accepted within 14 days for unopened products.
+                {% if shop.refund_policy %}
+                  <a href="{{ shop.refund_policy.url }}" style="text-decoration:underline;">Refund policy</a>
+                {% endif %}
               </p>
             </div>
-          {% endif %}
-
-          <div data-ajax-product-form>
-            {% capture product_form_id %}product-form-{{ section.id }}{% endcapture %}
-            {% form 'product', product, id: product_form_id %}
-              <select name="id" id="variant-select-{{ section.id }}" style="display:none;" aria-hidden="true">
-                {% for variant in product.variants %}
-                  <option
-                    value="{{ variant.id }}"
-                    {% if variant == current_variant %}selected{% endif %}
-                    {% unless variant.available %}disabled{% endunless %}
-                  >
-                    {{ variant.title }}
-                  </option>
-                {% endfor %}
-              </select>
-
-              {% unless product.has_only_default_variant %}
-                {% for option in product.options_with_values %}
-                  {% assign opt_idx = forloop.index0 %}
-                  <div style="margin-bottom:1rem;">
-                    <p style="font-size:0.875rem;font-weight:500;margin:0 0 0.75rem;">{{ option.name }}</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-                      {% for value in option.values %}
-                        <button
-                          type="button"
-                          class="kw-variant-opt{% if option.selected_value == value %} is-selected{% endif %}"
-                          data-option-index="{{ opt_idx }}"
-                          data-value="{{ value | escape }}"
-                          style="padding:0.5rem 1rem;font-size:0.875rem;font-weight:300;border:1px solid {% if option.selected_value == value %}hsl(var(--foreground)){% else %}hsl(var(--border)){% endif %};background:{% if option.selected_value == value %}hsl(var(--foreground))){% else %}transparent{% endif %};color:{% if option.selected_value == value %}hsl(var(--background)){% else %}hsl(var(--foreground)){% endif %};cursor:pointer;"
-                        >
-                          {{ value }}
-                        </button>
-                      {% endfor %}
-                    </div>
-                  </div>
-                {% endfor %}
-              {% endunless %}
-
-              <button
-                type="submit"
-                name="add"
-                id="ProductSubmit-{{ section.id }}"
-                class="kw-btn-primary"
-                style="width:100%;margin-top:0.5rem;"
-                {% unless current_variant.available %}disabled{% endunless %}
-              >
-                {% if current_variant.available %}
-                  {{ 'products.product.add_to_cart' | t }}
-                {% else %}
-                  {{ 'products.product.sold_out' | t }}
-                {% endif %}
-              </button>
-            {% endform %}
           </div>
-
-          <div class="kw-acc" style="margin-top:1.5rem;border-top:1px solid hsl(var(--border));">
-            <div class="kw-accordion-item is-open">
-              <button type="button" class="kw-accordion-trigger" data-acc-trigger aria-expanded="true">
-                Product Details <span aria-hidden="true">−</span>
-              </button>
-              <div class="kw-accordion-panel" data-acc-panel>
-                <ul style="margin:0;padding-left:1.25rem;">
-                  <li>Eau de Parfum concentration</li>
-                  <li>Handcrafted in small batches</li>
-                  <li>Natural ingredients ethically sourced</li>
-                  <li>Unisex — designed for all</li>
-                </ul>
-              </div>
-            </div>
-            <div class="kw-accordion-item">
-              <button type="button" class="kw-accordion-trigger" data-acc-trigger aria-expanded="false">
-                Shipping & Returns <span aria-hidden="true">+</span>
-              </button>
-              <div class="kw-accordion-panel" data-acc-panel hidden>
-                <p style="margin:0 0 0.5rem;">Free shipping on orders above PKR 15,000. Domestic delivery in 3–5 business days.</p>
-                <p style="margin:0;">
-                  Returns accepted within 14 days for unopened products.
-                  {% if shop.refund_policy %}
-                    <a href="{{ shop.refund_policy.url }}" style="text-decoration:underline;">Refund policy</a>
-                  {% endif %}
-                </p>
-              </div>
-            </div>
-            <div class="kw-accordion-item">
-              <button type="button" class="kw-accordion-trigger" data-acc-trigger aria-expanded="false">
-                Fragrance Care <span aria-hidden="true">+</span>
-              </button>
-              <div class="kw-accordion-panel" data-acc-panel hidden>
-                <p style="margin:0;">Store in a cool, dry place away from sunlight. Apply to pulse points for best projection. Properly stored, maintains quality for 3–5 years.</p>
-              </div>
+          <div class="kw-accordion-item">
+            <button type="button" class="kw-accordion-trigger" data-acc-trigger aria-expanded="false">
+              Fragrance Care <span aria-hidden="true">+</span>
+            </button>
+            <div class="kw-accordion-panel" data-acc-panel hidden>
+              <p style="margin:0;">Store in a cool, dry place away from sunlight. Apply to pulse points for best projection. Properly stored, maintains quality for 3–5 years.</p>
             </div>
           </div>
         </div>
