@@ -1,23 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "kw_hero": {
       "type": "kw-hero-cinematic",
       "settings": {
+        "image": "shopify://shop_images/hero-cinematic-DvlVtZxr_1.jpg",
         "eyebrow": "The House of Scent",
         "heading": "Wear Your Story",
         "text": "Luxury fragrances composed from the world's rarest botanicals. Each scent is a chapter waiting to be written on your skin.",
-        "button_label": "Discover the Collection"
+        "button_label": "Discover the Collection",
+        "button_link": ""
       }
     },
     "kw_manifesto": {
       "type": "kw-brand-manifesto",
-      "settings": { "eyebrow": "Our Philosophy" },
       "blocks": {
-        "s1": { "type": "statement", "settings": { "text": "We don't follow trends. We compose legacies." } },
-        "s2": { "type": "statement", "settings": { "text": "Every bottle holds a world — rare, intimate, unforgettable." } },
-        "s3": { "type": "statement", "settings": { "text": "Crafted for those who understand that scent is the most powerful form of self-expression." } }
+        "s1": {
+          "type": "statement",
+          "settings": {
+            "text": "We don't follow trends. We compose legacies."
+          }
+        },
+        "s2": {
+          "type": "statement",
+          "settings": {
+            "text": "Every bottle holds a world — rare, intimate, unforgettable."
+          }
+        },
+        "s3": {
+          "type": "statement",
+          "settings": {
+            "text": "Crafted for those who understand that scent is the most powerful form of self-expression."
+          }
+        }
       },
-      "block_order": ["s1", "s2", "s3"]
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "eyebrow": "Our Philosophy"
+      }
     },
     "kw_featured": {
       "type": "kw-featured-collection",
@@ -27,9 +59,16 @@
         "products_to_show": 8
       }
     },
+    "kw_editorial": {
+      "type": "kw-editorial-split",
+      "settings": {
+        "heading": "Composed with Intention",
+        "text_1": "Each fragrance is a journey — from the first bright notes to the lingering warmth of the dry down. We source rare botanicals and blend them with patience, creating scents that evolve beautifully on your skin.",
+        "text_2": "No shortcuts. No synthetics. Just the purest expression of nature, distilled into every bottle."
+      }
+    },
     "kw_arch": {
       "type": "kw-fragrance-architecture",
-      "settings": {},
       "blocks": {
         "l1": {
           "type": "layer",
@@ -56,11 +95,18 @@
           }
         }
       },
-      "block_order": ["l1", "l2", "l3"]
+      "block_order": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "settings": {
+        "eyebrow": "The Art of Composition",
+        "heading": "Fragrance Architecture"
+      }
     },
     "kw_why": {
       "type": "kw-why-different",
-      "settings": {},
       "blocks": {
         "f1": {
           "type": "feature",
@@ -91,11 +137,20 @@
           }
         }
       },
-      "block_order": ["f1", "f2", "f3", "f4"]
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "eyebrow": "Why Khushboo Walay",
+        "heading": "What Makes Our Scents Different",
+        "image": "shopify://shop_images/ingredients-craft-B0SfNfko.jpg"
+      }
     },
     "kw_social": {
       "type": "kw-social-proof",
-      "settings": { "eyebrow": "What Our Clients Say" },
       "blocks": {
         "q1": {
           "type": "quote",
@@ -122,22 +177,22 @@
           }
         }
       },
-      "block_order": ["q1", "q2", "q3"]
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "eyebrow": "What Our Clients Say"
+      }
     },
     "kw_cta": {
       "type": "kw-home-cta",
       "settings": {
         "heading": "Find Your Signature",
         "text": "Every fragrance in our collection is designed to become a part of you. Browse the full collection and discover which story resonates with yours.",
-        "button_label": "Shop the Collection"
-      }
-    },
-    "kw_editorial": {
-      "type": "kw-editorial-split",
-      "settings": {
-        "heading": "Composed with Intention",
-        "text_1": "Each fragrance is a journey — from the first bright notes to the lingering warmth of the dry down. We source rare botanicals and blend them with patience, creating scents that evolve beautifully on your skin.",
-        "text_2": "No shortcuts. No synthetics. Just the purest expression of nature, distilled into every bottle."
+        "button_label": "Shop the Collection",
+        "button_link": ""
       }
     }
   },
